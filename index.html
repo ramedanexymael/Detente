@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zen Forest 3.0 - Le Repos du Chef</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: linear-gradient(135px, #1b2631, #2c3e50); 
+            color: #f1c40f; 
+            text-align: center; 
+            padding: 20px;
+            overflow: hidden;
+            height: 100vh;
+        }
+        #game-box { 
+            background: rgba(0,0,0,0.6); 
+            border-radius: 30px; 
+            padding: 40px; 
+            max-width: 700px; 
+            margin: auto; 
+            border: 3px solid #f1c40f;
+            box-shadow: 0 0 20px #f1c40f55;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .btn { 
+            background: #27ae60; border: none; color: white; 
+            padding: 15px 25px; margin: 10px; border-radius: 50px; 
+            cursor: pointer; font-size: 16px; transition: 0.3s;
+            box-shadow: 0 4px 0 #1e8449;
+        }
+        .btn:hover { background: #2ecc71; transform: scale(1.1); }
+        #counter { font-size: 16px; color: #bdc3c7; margin-top: 30px; font-weight: bold; }
+        .sunflower-icon { font-size: 50px; animation: rotate 10s linear infinite; display: inline-block; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="game-box">
+        <div class="sunflower-icon">🌻</div>
+        <h1>Zen Forest : L'Odyssée de Ga-Miel</h1>
+        
+        <audio id="bgm" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+        <p style="font-size: 12px;">(La musique démarre au premier clic pour respecter ton navigateur 🎵)</p>
+
+        <p id="scenario">Tu es installé dans ton lit de tournesols. Ga-Miel se pose sur ton nez. Tout est calme.</p>
+        
+        <div id="options">
+            </div>
+
+        <div id="counter">Énergie Zen : <span id="stepCount">1</span> / 100 🐝</div>
+    </div>
+
+    <script>
+        let count = 1;
+        const bgm = document.getElementById('bgm');
+
+        // Liste de moments de détente pour varier
+        const moments = [
+            { txt: "Caresser le dos tout doux de Ga-Miel", res: "Elle émet un petit bzz de bonheur." },
+            { txt: "Regarder Ziggy faire des bulles de savon", res: "Les bulles brillent comme des diamants." },
+            { txt: "Écouter Ga-Sirop chanter une berceuse", res: "Ta fatigue s'envole doucement." },
+            { txt: "Regarder les tournesols danser", res: "Ils suivent le mouvement du vent." },
+            { txt: "Demander une blague à Ga-Rigolo", res: "Elle chuchote une blague très courte." },
+            { txt: "Boire une goutte de rosée sucrée", res: "C'est frais et délicieux." },
+            { txt: "S'enfoncer dans le matelas de pétales", res: "C'est comme flotter sur l'eau." },
+            { txt: "Faire un câlin à Ziggy", res: "Il est tout mou et sent la menthe." }
+        ];
+
+        function updateGame() {
+            if (count >= 100) {
+                document.getElementById('scenario').innerText = "Maître du Zen ! Tu as atteint le repos absolu avec toute la troupe.";
+                document.getElementById('options').innerHTML = "✨ REPOS ÉTERNEL ATTEINT ✨";
+                return;
+            }
+
+            // Sélectionner 3 options au hasard sans doublons
+            let shuffled = moments.sort(() => 0.5 - Math.random());
+            let selected = shuffled.slice(0, 3);
+
+            let optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = ""; // On vide les anciens boutons
+
+            selected.forEach(m => {
+                let btn = document.createElement('button');
+                btn.className = "btn";
+                btn.innerText = m.txt;
+                btn.onclick = () => {
+                    if(bgm.paused) bgm.play(); // Lance la musique au premier clic
+                    count++;
+                    document.getElementById('stepCount').innerText = count;
+                    document.getElementById('scenario').innerText = m.res + " Que décides-tu ?";
+                    updateGame(); // Relance avec de nouvelles options !
+                };
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        // Lancement initial
+        updateGame();
+    </script>
+</body>
+</html>
